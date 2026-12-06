@@ -15,7 +15,7 @@
                     @csrf
 
                     <div class="form-control w-full">
-                        <textarea name="message" id="" cols="2" rows="4" class="textarea textarea-bordered w-full" required
+                        <textarea name="message" id="" cols="2" rows="4" class="textarea textarea-bordered w-full" 
                         maxlength="255"
                         placeholder="What's on your mind?"
                         @error('message')
