@@ -1,10 +1,52 @@
 <x-layout>
+    {{-- @if ($errors->any())
+        {{ dd($errors->all()) }}    
+    @endif --}}
+
     <x-slot:title>
-        Welcome
+        Home Feed
     </x-slot:title>
     <div class="max-w-2xl mx-auto">
         <h1 class="text-3xl font-bold mt-8">Latest Chirps</h1>
         
+        <div class="card bg-base-100 shadow mt-8">
+            <div class="card-body">
+                <form method="POST" action="/chirps">
+                    @csrf
+
+                    <div class="form-control w-full">
+                        <textarea name="message" id="" cols="2" rows="4" class="textarea textarea-bordered w-full" required
+                        maxlength="255"
+                        placeholder="What's on your mind?"
+                        @error('message')
+                        textarea-error
+                        @enderror
+                        >{{ old('message') }}</textarea>
+
+                        @error('message')
+                            <div class="label">
+                                <span class="label-text text-alt text-error">
+                                    {{ $message }}
+                                </span>
+                            </div>
+                        @enderror
+
+
+                    </div>
+                    <div class="mt-4 flex items-cente justify-end">
+                        <button class="btn btn-primary btn-sm">
+                            Chirp
+                        </button>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+
+
+
+
         @forelse ($chirps as $chirp)
             <x-chirp :chirp="$chirp" />
         @empty
@@ -44,4 +86,4 @@
 </x-layout>
 
 
-{{-- https://youtu.be/MOLZOXqaomM?t=4026 --}}
+{{-- https://youtu.be/MOLZOXqaomM?t=4609 --}}
