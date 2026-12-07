@@ -75,6 +75,7 @@ class ChirpController extends Controller
     public function edit(Chirp $chirp)
     {
         //
+
         $this->authorize('update', $chirp);
 
         return view('chirps.edit', compact('chirp'));
@@ -109,7 +110,7 @@ class ChirpController extends Controller
     public function destroy(Chirp $chirp)
     {
         //
-        $this->authorize('update', $chirp);
+        $this->authorize('delete', $chirp);
 
 
         $chirp->delete();
